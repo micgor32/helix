@@ -480,6 +480,7 @@ impl MappableCommand {
         delete_word_forward, "Delete next word",
         kill_to_line_start, "Delete till start of line",
         kill_to_line_end, "Delete till end of line",
+        kill_line, "Delete the whole line",
         undo, "Undo change",
         redo, "Redo change",
         earlier, "Move backward in history",
@@ -986,6 +987,11 @@ fn kill_to_line_end(cx: &mut Context) {
         },
         Direction::Forward,
     );
+}
+
+fn kill_line(cx: &mut Context) {
+    extend_to_line_end(cx);
+    delete_selection(cx);
 }
 
 fn goto_first_nonwhitespace(cx: &mut Context) {

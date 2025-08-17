@@ -23,7 +23,7 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
         "`" => switch_to_lowercase,
         "A-`" => switch_to_uppercase,
 
-        "home" => goto_line_start,
+        "0" => goto_line_start,
         "end" => goto_line_end,
 
         "w" => move_next_word_start,
@@ -50,7 +50,7 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
             "r" => goto_reference,
             "i" => goto_implementation,
             "t" => goto_window_top,
-            "c" => goto_window_center,
+            "c" => toggle_comments,
             "b" => goto_window_bottom,
             "a" => goto_last_accessed_file,
             "m" => goto_last_modified_file,
@@ -70,7 +70,11 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
         "o" => open_below,
         "O" => open_above,
 
-        "d" => delete_selection,
+        "x" => delete_selection,
+        "d" => { "Delete"
+             "w" => delete_word_forward,
+             "d" => kill_line,
+        },
         "A-d" => delete_selection_noyank,
         "c" => change_selection,
         "A-c" => change_selection_noyank,
@@ -96,7 +100,7 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
         "A-a" => select_all_siblings,
 
         "%" => select_all,
-        "x" => extend_line_below,
+        "V" => extend_line_below,
         "X" => extend_to_line_bounds,
         "A-x" => shrink_to_line_bounds,
 
@@ -279,6 +283,10 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
                     "C-v" | "v" => vsplit_new,
                 },
             },
+            "v" => vsplit,
+            //"h" => hsplit,
+            "z" => rotate_view,
+            "q" => wclose,
             "y" => yank_to_clipboard,
             "Y" => yank_main_selection_to_clipboard,
             "p" => paste_clipboard_after,
@@ -386,7 +394,6 @@ pub fn default() -> HashMap<Mode, KeyTrie> {
         "C-r" => insert_register,
 
         "C-w" | "A-backspace" => delete_word_backward,
-        "A-d" | "A-del" => delete_word_forward,
         "C-u" => kill_to_line_start,
         "C-k" => kill_to_line_end,
         "C-h" | "backspace" | "S-backspace" => delete_char_backward,
